@@ -1,0 +1,17 @@
+<svg width="400" height="120" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="120" rx="8" fill="#F1F5F9"/>
+  
+  <!-- Write icon: Stylized pen/cursor with checkmark -->
+  <g fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 60 L80 40 L100 60 L120 40" opacity="0.8"/> <!-- Text line with cursor -->
+    <path d="M85 55 L95 65 L110 50" stroke="#0EA5E9" stroke-width="3"/> <!-- Checkmark accent -->
+  </g>
+  
+  <!-- Text: WriteFix -->
+  <text x="150" y="75" font-family="Inter, sans-serif" font-size="48" font-weight="700" fill="#1E3A8A">Write</text>
+  <text x="150" y="85" font-family="Inter, sans-serif" font-size="42" font-weight="700" fill="#0EA5E9" letter-spacing="-0.5">Fix</text>
+  
+  <!-- Tagline -->
+  <text x="150" y="105" font-family="Inter, sans-serif" font-size="14" font-weight="400" fill="#6B7280">AI Text Correction</text>
+</svg>

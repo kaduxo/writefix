@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AppSettings {
+  id               String   @id @default("default")
+  activeProvider   String   @default("ollama")
+  ollamaBaseUrl    String   @default("http://localhost:11434")
+  ollamaModel      String   @default("llama3.2")
+  openaiBaseUrl    String?
+  openaiModel      String?
+  openaiApiKey     String?
+  geminiApiKey     String?
+  geminiModel      String   @default("gemini-2.0-flash")
+  anthropicApiKey  String?
+  anthropicModel   String   @default("claude-3-5-haiku-20241022")
+  privacyMode      Boolean  @default(false)
+  defaultIndustryMode String @default("general")
+  updatedAt        DateTime @updatedAt
+}
+
+model Analysis {
+  id        String   @id @default(cuid())
+  content   String
+  results   String
+  mode      String   @default("general")
+  provider  String
+  model     String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
