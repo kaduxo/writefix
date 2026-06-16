@@ -3,8 +3,12 @@ node_modules
 .git
 .gitignore
 .env
+.env.*
+!.env.example
 .env.local
 .env*.local
+terminals/
+.cursor/
 data
 prisma/data
 *.db

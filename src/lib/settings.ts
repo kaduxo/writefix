@@ -49,6 +49,8 @@ export function getActiveModelName(settings: AppSettings): string {
   }
 }
 
+const MASKED_KEY = "••••••••"
+
 export function sanitizeSettings(settings: AppSettings) {
   return {
     id: settings.id,
@@ -57,12 +59,12 @@ export function sanitizeSettings(settings: AppSettings) {
     ollamaModel: settings.ollamaModel,
     openaiBaseUrl: settings.openaiBaseUrl,
     openaiModel: settings.openaiModel,
-    openaiApiKey: settings.openaiApiKey ? "••••••••" : null,
+    openaiApiKey: settings.openaiApiKey ? MASKED_KEY : null,
     hasOpenaiApiKey: Boolean(settings.openaiApiKey),
-    geminiApiKey: settings.geminiApiKey ? "••••••••" : null,
+    geminiApiKey: settings.geminiApiKey ? MASKED_KEY : null,
     hasGeminiApiKey: Boolean(settings.geminiApiKey),
     geminiModel: settings.geminiModel,
-    anthropicApiKey: settings.anthropicApiKey ? "••••••••" : null,
+    anthropicApiKey: settings.anthropicApiKey ? MASKED_KEY : null,
     hasAnthropicApiKey: Boolean(settings.anthropicApiKey),
     anthropicModel: settings.anthropicModel,
     privacyMode: settings.privacyMode,

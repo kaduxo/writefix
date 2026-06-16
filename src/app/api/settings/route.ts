@@ -3,6 +3,20 @@ import { z } from "zod"
 import { prisma } from "@/lib/prisma"
 import { getOrCreateSettings, sanitizeSettings } from "@/lib/settings"
 
+const MASKED_KEY = "••••••••"
+
+function isMaskedKey(value: string | null | undefined): boolean {
+  return value === MASKED_KEY
+}
+
+function normalizeApiKey(value: string | null | undefined): string | null | undefined {
+  if (value === undefined) return undefined
+  if (value === null) return null
+  const trimmed = value.trim()
+  if (!trimmed || isMaskedKey(trimmed)) return undefined
+  return trimmed
+}
+
 const settingsSchema = z.object({
   activeProvider: z.enum(["ollama", "openai", "gemini", "anthropic"]).optional(),
   ollamaBaseUrl: z.string().min(1).optional(),
@@ -31,10 +45,17 @@ export async function POST(req: NextRequest) {
 
     const updateData: Record<string, unknown> = { ...validated }
 
-    // Don't overwrite API keys when masked placeholder is sent
-    if (validated.openaiApiKey === "••••••••") delete updateData.openaiApiKey
-    if (validated.geminiApiKey === "••••••••") delete updateData.geminiApiKey
-    if (validated.anthropicApiKey === "••••••••") delete updateData.anthropicApiKey
+    const openaiApiKey = normalizeApiKey(validated.openaiApiKey)
+    const geminiApiKey = normalizeApiKey(validated.geminiApiKey)
+    const anthropicApiKey = normalizeApiKey(validated.anthropicApiKey)
+
+    delete updateData.openaiApiKey
+    delete updateData.geminiApiKey
+    delete updateData.anthropicApiKey
+
+    if (openaiApiKey !== undefined) updateData.openaiApiKey = openaiApiKey
+    if (geminiApiKey !== undefined) updateData.geminiApiKey = geminiApiKey
+    if (anthropicApiKey !== undefined) updateData.anthropicApiKey = anthropicApiKey
 
     const settings = await prisma.appSettings.update({
       where: { id: "default" },

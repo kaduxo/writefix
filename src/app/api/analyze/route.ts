@@ -3,6 +3,7 @@ import { z } from "zod"
 import { resolveProvider } from "@/lib/providers/registry"
 import { prisma } from "@/lib/prisma"
 import { getOrCreateSettings } from "@/lib/settings"
+import { clientErrorMessage, redactSecrets } from "@/lib/safe-error"
 
 const analyzeSchema = z.object({
   content: z
@@ -44,9 +45,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: error.errors[0].message }, { status: 400 })
     }
 
-    console.error("Analysis error:", error)
+    console.error("Analysis error:", error instanceof Error ? redactSecrets(error.message) : error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Failed to analyze writing" },
+      { error: clientErrorMessage(error, "Failed to analyze writing") },
       { status: 500 }
     )
   }
