@@ -101,3 +101,9 @@ MIT — see [LICENSE](LICENSE)
 | PostgreSQL | SQLite |
 
 Built with Next.js 15, React 19, Prisma, and Tailwind CSS.
+
+## Support
+
+Optional — never required. If this project helps you:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Q1K124VQFX)
