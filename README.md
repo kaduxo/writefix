@@ -2,7 +2,7 @@
 
 Self-hosted, open-source AI writing analyzer. Paste text, get grammar, tone, and readability feedback — powered by **your** model, running **locally** or via your own API keys.
 
-WriteFix is the community edition of [Filtrart](https://www.filtrart.com). No accounts, no subscriptions, no cloud lock-in.
+No accounts, no subscriptions, no cloud lock-in. You choose the model; the data stays under your control.
 
 ## Features
 
@@ -91,16 +91,9 @@ See [`.env.example`](.env.example) for all options.
 
 MIT — see [LICENSE](LICENSE)
 
-## Relationship to Filtrart
+## Stack
 
-| Filtrart (SaaS) | WriteFix (OSS) |
-|-----------------|----------------|
-| Hosted cloud service | Self-hosted |
-| Google Gemini built-in | You choose the provider |
-| Auth + Stripe billing | No auth, all features free |
-| PostgreSQL | SQLite |
-
-Built with Next.js 15, React 19, Prisma, and Tailwind CSS.
+Built with Next.js 15, React 19, Prisma (SQLite), and Tailwind CSS.
 
 ## Support
 
